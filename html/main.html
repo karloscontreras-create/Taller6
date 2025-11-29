@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Mascotas</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <div id="menu-page" class="page">
+        <div class="container">
+            <img src="../recursos/Animales.jpg" alt="Pet Sitting" class="header-image">
+            <h1>Sistema de Gestión de Mascotas</h1>
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 30px;">Bienvenido al sistema de registro</p>
+            
+            <div class="menu-buttons">
+                <button class="btn btn-primary" onclick="showPage('owners-page')">
+                    <div style="font-weight: bold;">Gestión de Dueños</div>
+                </button>
+                <button class="btn btn-success" onclick="showPage('pets-page')">
+                    <div style="font-weight: bold;">Gestión de Mascotas</div>
+                </button>
+                <button class="btn btn-info" onclick="showPage('list-page')">
+                    <div style="font-weight: bold;">Listado Mascotas-Dueños</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="owners-page" class="page hidden">
+        <div class="container">
+            <button class="btn btn-secondary" onclick="showPage('menu-page')">← Volver al menú</button>
+            <h2>Gestión de Dueños</h2>
+            
+            <div class="form-group">
+                <label>Identificación *</label>
+                <input type="text" id="owner-id" placeholder="Ingrese la identificación">
+                <div id="owner-id-error" class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Nombre Completo *</label>
+                <input type="text" id="owner-nombre" placeholder="Ingrese el nombre completo">
+                <div id="owner-nombre-error" class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Correo Electrónico *</label>
+                <input type="email" id="owner-correo" placeholder="correo@ejemplo.com">
+                <div id="owner-correo-error" class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Teléfono</label>
+                <input type="text" id="owner-telefono" placeholder="Ingrese el teléfono (opcional)">
+                <div id="owner-telefono-error" class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Dirección</label>
+                <input type="text" id="owner-direccion" placeholder="Ingrese la dirección (opcional)">
+            </div>
+
+            <button class="btn btn-primary" onclick="saveOwner()">Registrar Dueño</button>
+
+            <h3 style="margin-top: 30px;">Dueños Registrados: <span id="owners-count">0</span></h3>
+            <div id="owners-list"></div>
+        </div>
+    </div>
+
+    <div id="pets-page" class="page hidden">
+        <div class="container">
+            <button class="btn btn-secondary" onclick="showPage('menu-page')">← Volver al menú</button>
+            <h2>Gestión de Mascotas</h2>
+            
+            <div class="form-group">
+                <label>Identificación *</label>
+                <input type="text" id="pet-id" placeholder="Ingrese la identificación de la mascota">
+                <div id="pet-id-error" class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Nombre de Mascota *</label>
+                <input type="text" id="pet-nombre" placeholder="Ingrese el nombre de la mascota">
+                <div id="pet-nombre-error" class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Tipo de Mascota *</label>
+                <select id="pet-tipo">
+                    <option value="perro">Perro</option>
+                    <option value="gato">Gato</option>
+                    <option value="ave">Ave</option>
+                    <option value="reptil">Reptil</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Fecha de Nacimiento *</label>
+                <input type="date" id="pet-fecha">
+                <div id="pet-fecha-error" class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Dueño Asignado *</label>
+                <select id="pet-dueno">
+                    <option value="">Seleccione un dueño</option>
+                </select>
+                <div id="pet-dueno-error" class="error"></div>
+            </div>
+
+            <button class="btn btn-success" onclick="savePet()">Registrar Mascota</button>
+
+            <h3 style="margin-top: 30px;">Mascotas Registradas: <span id="pets-count">0</span></h3>
+            <div id="pets-list"></div>
+        </div>
+    </div>
+
+    <div id="list-page" class="page hidden">
+        <div class="container">
+            <button class="btn btn-secondary" onclick="showPage('menu-page')">← Volver al menú</button>
+            <h2>Listado Mascotas-Dueños</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre del Dueño</th>
+                        <th>Nombre de la Mascota</th>
+                        <th>Tipo de Mascota</th>
+                        <th>Fecha de Nacimiento</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                </tbody>
+            </table>
+            <p id="no-data" class="hidden" style="text-align: center; color: #7f8c8d; margin-top: 20px;">No hay mascotas registradas</p>
+        </div>
+    </div>
+
+    <script src="../js/mascotas.js"></script>
+</body>
+</html>
